@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Maison Florus – Meniu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --dark-green: #2d4a3e;
+      --dark-green-deep: #1a2e26;
+      --cream: #faf6ef;
+      --cream-dark: #f0e9dc;
+      --text-dark: #2c2416;
+      --text-muted: #7a6a52;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: var(--dark-green-deep);
+      color: var(--white);
+      text-align: center;
+      padding: 28px 20px 20px;
+      position: relative;
+    }
+
+    .site-header::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 12px auto 0;
+    }
+
+    .header-ornament {
+      font-size: 22px;
+      margin-bottom: 4px;
+      color: var(--gold);
+      letter-spacing: 8px;
+    }
+
+    .site-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .site-header .tagline {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark-green) 0%, var(--dark-green-deep) 100%);
+      color: var(--white);
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .hero-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .hero-info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-info-item .icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .hero-info-item span {
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    .hero-info-item strong {
+      font-size: 0.82rem;
+      font-weight: 400;
+    }
+
+    /* ── STICKY NAV ── */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark-green-deep);
+      border-bottom: 2px solid var(--gold);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .sticky-nav::-webkit-scrollbar { display: none; }
+
+    .nav-tabs {
+      display: flex;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+
+    .nav-tab {
+      display: inline-block;
+      padding: 12px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      user-select: none;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── SECTION ── */
+    .menu-section {
+      padding: 36px 16px 24px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-header::before,
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      white-space: nowrap;
+    }
+
+    .section-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── MENU ITEM ── */
+    .menu-item {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-item:hover {
+      border-left-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .item-info { flex: 1; }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .badge-chef {
+      background: var(--gold);
+      color: var(--dark-green-deep);
+    }
+
+    .badge-vegan {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .badge-new {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .item-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    .item-weight {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .item-price span {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      height: 8px;
+      background: var(--cream-dark);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-green-deep);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 20px;
+    }
+
+    footer .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    footer .footer-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    footer .footer-contacts a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    footer .footer-contacts a:hover {
+      color: var(--gold);
+    }
+
+    footer .footer-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+      margin: 16px auto;
+    }
+
+    footer .footer-copy {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-ornament">✦ ✦ ✦</div>
+    <h1>La Maison Florus</h1>
+    <p class="tagline">Cuisine Française &amp; Inspirații Mediteraneene</p>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <span class="icon">🕐</span>
+        <span>Program</span>
+        <strong>12:00 – 23:00</strong>
+      </div>
+      <div class="hero-info-item">
+        <span class="icon">📍</span>
+        <span>Adresă</span>
+        <strong>Str. Florilor 14, București</strong>
+      </div>
+      <div class="hero-info-item">
+        <span class="icon">📞</span>
+        <span>Rezervări</span>
+        <strong>+40 721 000 000</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY NAV -->
+  <nav class="sticky-nav" id="sticky-nav">
+    <div class="nav-tabs">
+      <div class="nav-tab active" data-target="aperitive">Aperitive</div>
+      <div class="nav-tab" data-target="supe">Supe &amp; Creme</div>
+      <div class="nav-tab" data-target="salate">Salate</div>
+      <div class="nav-tab" data-target="principale">Feluri Principale</div>
+      <div class="nav-tab" data-target="deserturi">Deserturi</div>
+      <div class="nav-tab" data-target="bauturi">Băuturi</div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- APERITIVE -->
+  <!-- ═══════════════════════════════ -->
+  <section class="menu-section" id="aperitive">
+    <div class="section-header">
+      <span class="section-icon">🥂</span>
+      <h2 class="section-title">Aperitive</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Foie Gras Maison</span>
+          <span class="badge badge-chef">Chef's Choice ★</span>
+        </div>
+        <p class="item-desc">Terină de foie gras cu jeleu de Sauternes, brioche prăjită și compot de smochine</p>
+        <p class="item-weight">120g</p>
+      </div>
+      <div class="item-price">78 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Burrata cu Roșii Heirloom</span>
+          <span class="badge badge-vegan">Vegetarian</span>
+        </div>
+        <p class="item-desc">Burrata cremoasă cu roșii multicolore, pesto de busuioc, ulei de trufe albe și fleur de sel</p>
+        <p class="item-weight">180g</p>
+      </div>
+      <div class="item-price">52 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Tartă cu Somon Afumat</span>
+        </div>
+        <p class="item-desc">Somon afumat la rece pe tartă de ricotta, capere, ceapă roșie murată și cremă de lamaie</p>
+        <p class="item-weight">150g</p>
+      </div>
+      <div class="item-price">58 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Platou Charcuterie</span>
+        </div>
+        <p class="item-desc">Selecție de mezeluri curate, brânzeturi maturate, miere de truf, nuci caramelizate și pâine artizanală</p>
+        <p class="item-weight">300g / 2 persoane</p>
+      </div>
+      <div class="item-price">95 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Crevete Gambas</span>
+          <span class="badge badge-new">Nou</span>
+        </div>
+        <p class="item-desc">Crevete tigru la tigaie cu unt brun, usturoi confit, chili și sos bisque</p>
+        <p class="item-weight">200g · 6 buc</p>
+      </div>
+      <div class="item-price">68 <span>lei</span></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- SUPE & CREME -->
+  <!-- ═══════════════════════════════ -->
+  <section class="menu-section" id="supe">
+    <div class="section-header">
+      <span class="section-icon">🍲</span>
+      <h2 class="section-title">Supe &amp; Creme</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Soupe à l'Oignon</span>
+          <span class="badge badge-chef">Chef's Choice ★</span>
+        </div>
+        <p class="item-desc">Supă franceză de ceapă caramelizată cu brotchen gratinate și Gruyère topit</p>
+        <p class="item-weight">350ml</p>
+      </div>
+      <div class="item-price">42 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Cremă de Dovleac &amp; Ghimbir</span>
+          <span class="badge badge-vegan">Vegan</span>
+        </div>
+        <p class="item-desc">Cremă catifelată de dovleac Hokkaido cu ghimbir proaspăt, lapte de cocos și semințe de dovleac prajite</p>
+        <p class="item-weight">350ml</p>
+      </div>
+      <div class="item-price">36 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Bisque de Homard</span>
+        </div>
+        <p class="item-desc">Bisque cremos de homar cu cognac, smântână și crutoane de pâine cu trufe negre</p>
+        <p class="item-weight">350ml</p>
+      </div>
+      <div class="item-price">55 <span>lei</span></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- SALATE -->
+  <!-- ═══════════════════════════════ -->
+  <section class="menu-section" id="salate">
+    <div class="section-header">
+      <span class="section-icon">🥗</span>
+      <h2 class="section-title">Salate</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Salade Niçoise</span>
+          <span class="badge badge-chef">Chef's Choice ★</span>
+        </div>
+        <p class="item-desc">Ton proaspăt searing, ouă de prepeliță, fasole verde, olive Taggiasca, anșoa și vinaigrette Dijon</p>
+        <p class="item-weight">280g</p>
+      </div>
+      <div class="item-price">62 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Caesar cu Pui Rotisat</span>
+        </div>
+        <p class="item-desc">Romaine crispy, pui marinat la rotisor, parmezan ras, crutoane homemade și dressing Caesar clasic</p>
+        <p class="item-weight">300g</p>
+      </div>
+      <div class="item-price">54 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Salade de Chèvre Chaud</span>
+          <span class="badge badge-vegan">Vegetarian</span>
+        </div>
+        <p class="item-desc">Brânză de capră caldă pe crutoane, rucola, nuci, miere de lavandă și vinaigrette de zmeură</p>
+        <p class="item-weight">250g</p>
+      </div>
+      <div class="item-price">48 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Salată Quinoa &amp; Avocado</span>
+          <span class="badge badge-vegan">Vegan</span>
+          <span class="badge badge-new">Nou</span>
+        </div>
+        <p class="item-desc">Quinoa tricolor, avocado, sfeclă roșie coaptă, semințe de rodie și sos tahini cu lămaie</p>
+        <p class="item-weight">280g</p>
+      </div>
+      <div class="item-price">46 <span>lei</span></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- FELURI PRINCIPALE -->
+  <!-- ═══════════════════════════════ -->
+  <section class="menu-section" id="principale">
+    <div class="section-header">
+      <span class="section-icon">🍽️</span>
+      <h2 class="section-title">Feluri Principale</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Entrecôte Maison</span>
+          <span class="badge badge-chef">Chef's Choice ★</span>
+        </div>
+        <p class="item-desc">Antricot de vită Black Angus 300g, unt cu ierburi aromatice, cartofi gratin dauphinois și sos Bordelaise</p>
+        <p class="item-weight">300g + garnitură</p>
+      </div>
+      <div class="item-price">148 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Doradă la Cuptor</span>
+        </div>
+        <p class="item-desc">Doradă întreagă la cuptor cu lămaie, capere, rozmarin și ulei de măsline extravirgin, servită cu legume provençale</p>
+        <p class="item-weight">400g</p>
+      </div>
+      <div class="item-price">112 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Confit de Rață</span>
+          <span class="badge badge-chef">Chef's Choice ★</span>
+        </div>
+        <p class="item-desc">Pulpă de rată confiat 48h cu cartofi sarladais, compot de cireșe și jus de rată reducted</p>
+        <p class="item-weight">350g</p>
+      </div>
+      <div class="item-price">98 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Risotto Trufe Negre</span>
+          <span class="badge badge-vegan">Vegetarian</span>
+        </div>
+        <p class="item-desc">Risotto Carnaroli cu trufe negre Périgord, parmezan 24 luni, unt trufe și ulei trufe la rece</p>
+        <p class="item-weight">320g</p>
+      </div>
+      <div class="item-price">88 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Piept de Pui Fermier</span>
+        </div>
+        <p class="item-desc">Piept de pui crescut liber, sos à la crème cu ciuperci porcini, sparanghel grillat și piure de cartofi cu unt</p>
+        <p class="item-weight">280g + garnitură</p>
+      </div>
+      <div class="item-price">79 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Tagliatelle cu Ragù de Vânat</span>
+          <span class="badge badge-new">Nou</span>
+        </div>
+        <p class="item-desc">Paste proaspete homemade cu ragù lent de mistreț, ciuperci sălbatice, rozmarin și parmezan</p>
+        <p class="item-weight">300g</p>
+      </div>
+      <div class="item-price">84 <span>lei</span></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- DESERTURI -->
+  <!-- ═══════════════════════════════ -->
+  <section class="menu-section" id="deserturi">
+    <div class="section-header">
+      <span class="section-icon">🍮</span>
+      <h2 class="section-title">Deserturi</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Crème Brûlée à la Vanille</span>
+          <span class="badge badge-chef">Chef's Choice ★</span>
+        </div>
+        <p class="item-desc">Cremă clasică cu păstaie de vanilie Bourbon, caramel ars la fața locului și biscuiti langue de chat</p>
+        <p class="item-weight">160g</p>
+      </div>
+      <div class="item-price">38 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Fondant au Chocolat</span>
+        </div>
+        <p class="item-desc">Fondant cald cu ciocolată Valrhona 70%, inimă lichidă de caramel sărat și înghețată de vanilie artizanală</p>
+        <p class="item-weight">180g</p>
+      </div>
+      <div class="item-price">44 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Tarte Tatin</span>
+        </div>
+        <p class="item-desc">Tartă inversă cu mere Fuji caramelizate, aluat feuillété crocant și chantilly cu calvados</p>
+        <p class="item-weight">160g</p>
+      </div>
+      <div class="item-price">40 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Mousse de Lavandă &amp; Lămâie</span>
+          <span class="badge badge-new">Nou</span>
+          <span class="badge badge-vegan">Vegetarian</span>
+        </div>
+        <p class="item-desc">Mousse aerată de lămâie cu aromă de lavandă provençală, cremă de citrice și biscuit crumble</p>
+        <p class="item-weight">150g</p>
+      </div>
+      <div class="item-price">36 <span>lei</span></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- BĂUTURI -->
+  <!-- ═══════════════════════════════ -->
+  <section class="menu-section" id="bauturi">
+    <div class="section-header">
+      <span class="section-icon">🍷</span>
+      <h2 class="section-title">Băuturi</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Vin Roșu – Château Margaux</span>
+        </div>
+        <p class="item-desc">Bordeaux AOC, Cabernet Sauvignon &amp; Merlot, note de cireșe negre, cedru și vanilie</p>
+        <p class="item-weight">750ml · sticlă</p>
+      </div>
+      <div class="item-price">320 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Vin Alb – Sancerre</span>
+        </div>
+        <p class="item-desc">Loire Valley, Sauvignon Blanc, elegant, floral cu aciditate plăcută și minerale fine</p>
+        <p class="item-weight">750ml · sticlă</p>
+      </div>
+      <div class="item-price">260 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Champagne Moët &amp; Chandon</span>
+          <span class="badge badge-chef">Special</span>
+        </div>
+        <p class="item-desc">Brut Impérial, bule fine, note de mere verzi, citrice și brioche proaspătă</p>
+        <p class="item-weight">750ml · sticlă</p>
+      </div>
+      <div class="item-price">480 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Apă Plată / Minerală</span>
+        </div>
+        <p class="item-desc">Evian sau Perrier importate, servite la temperatura optimă</p>
+        <p class="item-weight">750ml</p>
+      </div>
+      <div class="item-price">18 <span>lei</span></div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">Limonadă Maison</span>
+          <span class="badge badge-vegan">Vegan</span>
+        </div>
+        <p class="item-desc">Limonadă artizanală cu lămaie, mentă proaspătă, sirop de lavandă și apă spumantă</p>
+        <p class="item-weight">400ml</p>
+      </div>
+      <div class="item-price">28 <span>lei</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">La Maison Florus</div>
+    <div class="footer-contacts">
+      <div>📍 Str. Florilor 14, Sectorul 1, București</div>
+      <div>🕐 Luni – Duminică: 12:00 – 23:00</div>
+      <a href="tel:+40721000000">📞 +40 721 000 000</a>
+      <a href="mailto:rezervari@lamaisonflorus.ro">✉️ rezervari@lamaisonflorus.ro</a>
+    </div>
+    <div class="footer-line"></div>
+    <div class="footer-copy">© 2024 La Maison Florus · Toate drepturile rezervate</div>
+  </footer>
+
+  <script>
+    // ── Smooth scroll on tab click ──
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = document.getElementById(tab.dataset.target);
+        if (!target) return;
+        const navH = document.getElementById('sticky-nav').offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    // ── Highlight active tab on scroll ──
+    const sections = document.querySelectorAll('.menu-section');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const nav = document.getElementById('sticky-nav');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tabs.forEach(t => t.classList.toggle('active', t.dataset.target === id));
+          // Scroll active tab into view
+          const activeTab = document.querySelector(`.nav-tab[data-target="${id}"]`);
+          if (activeTab) {
+            activeTab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+          }
+        }
+      });
+    }, {
+      rootMargin: `-${nav.offsetHeight + 10}px 0px -60% 0px`,
+      threshold: 0
+    });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
